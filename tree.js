@@ -2,234 +2,7 @@
    project records below own the content, connections, and destination links. */
 'use strict';
 (() => {
-  const records = {
-    fracstack: {
-      title: 'FracStack', subtitle: 'FRACTAL ANALYSIS · PYTHON', kind: 'OPEN SOURCE',
-      x: 310, y: 418, path: 'M706 654 C701 586 552 550 486 497 S378 448 310 418', width: 6,
-      deck: 'How does the detail in an image change as you zoom in?',
-      body: 'FracStack lays grids of different sizes over an image. Box counting tracks how many boxes contain the pattern. Information dimension also accounts for how the foreground pixels are distributed among those boxes.',
-      tags: ['Python', 'Fractal analysis', 'Image processing'], link: ['Explore the code', 'https://github.com/apdill/FracStack'], related: ['retinal', 'design', 'fluency']
-    },
-    fluency: {
-      upstream: 'retinal',
-      title: 'Fractal Fluency', subtitle: 'COMPUTER VISION · UNDER SUBMISSION', kind: 'UNDER SUBMISSION',
-      x: 510, y: 253, path: 'M723 462 C714 390 631 388 597 346 S552 277 510 253', width: 4.7,
-      deck: 'Can a model trained on coastlines measure the fractal dimension of a branching network?',
-      body: 'We train DenseNet121 and a vision transformer (ViT-B/16) to estimate fractal dimension. We call a model fluent when its prediction error falls within the uncertainty of box counting. We test that criterion on a family of shapes left out of training.',
-      samples:[
-        ['coastline','Coastline','An irregular coastline with inlets and scattered islands'],
-        ['mountain','Mountain profile','A jagged height profile with peaks at several scales'],
-        ['branch','Branching network','A network of fine branches extending from larger limbs']
-      ],
-      tags: ['Fractal dimension', 'Computer vision', 'Generalization'], related: ['fracstack', 'nnis']
-    },
-    retinal: {
-      title: 'Retinal Neuron Fractality', subtitle: 'NEURONS · ELECTRODE DESIGN', kind: 'PUBLICATION',
-      junction: 'nnis',
-      deck: 'Could an electrode connect more effectively to retinal neurons if its pattern of branches matched theirs?',
-      body: 'My paper, Evolution of Retinal Neuron Fractality, explores this idea through fractal dimension, a measure of how branching detail changes with scale.',
-      tags: ['Neurons', 'Electrode design', 'Fractal resonance'], link: ['Read the publication', 'https://www.mdpi.com/2306-5354/11/8/823'], related: ['nnis', 'fluency', 'fracstack']
-    },
-    nnis: {
-      upstream: 'retinal',
-      title: 'NNIS', subtitle: 'NEURONAL INSTANCE SEGMENTATION', kind: 'IN PROGRESS',
-      x: 1030, y: 388, path: 'M735 522 C763 478 864 462 908 442 S993 402 1030 388', width: 5,
-      deck: 'Where does one neuron end and the next begin in a microscopy image?',
-      body: 'I’m developing NNIS to assign each neuron its own mask. That makes it possible to study individual cells within a field of neuronal tissue.',
-      tags: ['Instance segmentation', 'Microscopy', 'Deep learning'], related: ['retinal', 'fluency']
-    },
-    design: {
-      title: '13&9 Collaboration', subtitle: 'FRACTAL PATTERN ANALYSIS', kind: 'IN PROGRESS',
-      x: 1070, y: 677, path: 'M705 666 C737 619 845 674 919 673 S1019 671 1070 677', width: 4.7,
-      
-      body: 'In my collaboration with 13&9 Design, I use fractal measurements to compare visual patterns and inform design choices.',
-      link: ['13&9 Design website', 'https://www.13and9design.com/'],
-      extraLinks: [['13&9 Design on LinkedIn', 'https://www.linkedin.com/company/13-9-design/']],
-      showcase: {
-        title: 'Fractal Chapel',
-        src: 'https://www.13and9design.com/wp-content/uploads/HAA4.jpg',
-        page: 'https://innocad.at/project/fractal-chapel/',
-        alt: 'Daylight passes through white screens perforated with branching patterns around wooden benches and a sculpted wooden altar.',
-        caption: 'At University Hospital Graz, daylight filters through fractal openings in the chapel screens. INNOCAD architecture designed the space with 13&9 Design and Fractals Research.',
-        credit: 'Photograph © Paul Ott'
-      },
-      tags: ['Fractal analysis', 'Design', 'Pattern recognition'], related: ['fracstack', 'fluency']
-    },
-    robot: {
-      title: 'Side/Old Projects', subtitle: 'ROBOTICS · SIMULATION', kind: 'SIDE PROJECT / ARCHIVE', secondary: true,
-      x: 420, y: 683, left: true, path: 'M713 728 C702 687 603 710 548 700 S459 678 420 683', width: 3,
-      
-      body: 'One project maps gestures to a robot arm. The other models how activity changes the connections between simulated neurons.',
-      tags: ['Arduino', 'MPU 6050', 'Robotics'], related: ['about']
-    },
-    resume: {
-      title:'Résumé', subtitle:'2026 · PDF', kind:'RÉSUMÉ', root:true,
-      x:578,y:932,path:'M720 765 C702 803 670 813 651 855 S607 917 578 932',width:3.2,
-      link:['Open résumé (PDF)','artifacts/Aiden_Dillon_Resume_2026.pdf'], related:['education','contact']
-    },
-    education: {
-      title: 'Education', subtitle: 'PHYSICS · MATHEMATICS', kind: 'BACKGROUND / EDUCATION', root: true,
-      x: 470, y: 862, left: true, path: 'M720 765 C681 795 620 797 580 823 S505 849 470 862', width: 4,
-      
-      body: 'I studied Physics at Cal Poly San Luis Obispo, with a minor in Mathematics (2018–2022), before beginning doctoral research at the University of Oregon in 2022.',
-      outputTitle: 'Research experience', outputs: ['2020 · Simulation-based analysis of sparse carbon nanotube networks for biosensing at Cal Poly.', '2021 · Research data collection design and academic poster presentations at Cal Poly.', '2022–present · Graduate research in fractals, neurons, computer vision, and electrode design at the University of Oregon.'],
-      tags: ['Physics', 'Mathematics', 'Simulation'], related: ['about', 'retinal']
-    },
-    about: {
-      title: 'Aiden Dillon', subtitle: 'PHYSICS PH.D. CANDIDATE', kind: 'BACKGROUND / ABOUT', root: true, center: true,
-      x: 735, y: 904, path: 'M720 765 C713 817 752 845 735 904', width: 5,
-      deck: 'Physics Ph.D. candidate, University of Oregon.',
-      body: 'I study the branching geometry of retinal neurons and develop computer vision tools to measure it.',
-      outputTitle: 'Methods & skills', outputs: ['Python, PyTorch, deep learning, and computer vision.', 'Image analysis, microscopy, and cell culture.', 'Physics, fractal analysis, and neural interface research.'],
-      tags: ['Eugene, Oregon', 'University of Oregon'], related: ['education', 'contact', 'retinal']
-    },
-    contact: {
-      title: 'Contact', subtitle: 'EMAIL · GITHUB · LINKEDIN', kind: 'BACKGROUND / CONTACT', root: true,
-      x: 980, y: 853, path: 'M720 765 C772 802 808 790 854 815 S934 840 980 853', width: 3.7,
-      
-      body: 'Email me about a project or research collaboration.',
-      tags: ['Eugene, Oregon'], link: ['aidend@uoregon.edu', 'mailto:aidend@uoregon.edu'],
-      extraLinks: [['GitHub', 'https://github.com/apdill'], ['LinkedIn', 'https://www.linkedin.com/in/aidendillon/']], related: ['about']
-    }
-  };
-
-  // Each selectable tip opens a concrete outcome or artifact.
-  const tips = [
-    {
-      id: "box-counting",
-      artifact: {
-        title: 'One branching pattern, two grid sizes',
-        panels: [
-          ['box-grid-256.png','256 px · 43 boxes','Coarse grid over the branching test image, with occupied squares shaded.'],
-          ['box-grid-128.png','128 px · 102 boxes','The same branching image under a finer grid with more occupied squares.']
-        ],
-        caption: 'Each tinted square contains at least one foreground pixel. Halving the box width raises the count from 43 to 102. At 8 pixels, 2,225 boxes are occupied. Fitting all six scales with the grid fixed at the upper left gives D₀ ≈ 1.13 for this branching image.',
-        download: ['box-counts.csv','Download counts at six scales (CSV)'],
-        images:[{
-          file:'fracstack-koch.png',title:'A reference shape',
-          alt:'Koch snowflake outline, three progressively finer grids, and a fitted line on a log-count versus log-width plot.',
-          caption:'Each segment of the ideal Koch boundary splits into four segments one-third as long. Its capacity dimension is log(4) / log(3), about 1.26. In the plot, smaller boxes lie to the left, so D₀ is the magnitude of the downward slope.'
-        }]
-      },
-      deck: "How quickly does a pattern occupy more boxes as the grid gets finer?",
-      body: "Lay a grid over the same image at several box sizes. At each size, count the boxes that intersect the pattern. On a log–log plot of count against inverse box size, the slope estimates the box-counting dimension over the scales examined.",
-      parent:'fracstack',x:171,y:327,title:'Capacity Dimension',left:true,path:'M310 418 Q238 401 216 365 T171 327'},
-    {
-      id:'information-dimension', parent:'fracstack', title:'Information Dimension',
-      x:316,y:284,left:true,path:'M310 418 C321 386 326 333 316 284',
-      artifact:{images:[
-        {
-          title:'Where the pixels fall',file:'fracstack-box-mass.png',
-          alt:'A branching outline on a grid of 256-pixel boxes. Darker boxes contain a larger share of the foreground.',
-          caption:'This grid has 43 occupied boxes. The fullest contains 8.5% of the foreground pixels. If all 43 boxes held equal shares, their entropy would be log₂(43), or 5.43 bits. The uneven distribution shown here gives 4.70 bits.'
-        },
-        {title:'From entropy to dimension',file:'fracstack-entropy.png',
-        alt:'Entropy rises from 4.28 bits at a box width of 256 pixels to 10.59 bits at 8 pixels. The fitted slope gives an information dimension of 1.24.',
-        caption:'For each box, p is its share of the foreground. Shannon entropy is −Σ p log₂(p), summed over occupied boxes. Here each point averages four grid placements, so it can differ from the single grid above. The slope against log₂(1 / box width) gives D₁ ≈ 1.24 over 8–256 pixels.'
-        }]}
-    },
-    {
-      id:'fracstack-app', parent:'fracstack', title:'Desktop App',
-      x:166,y:425,left:true,path:'M310 418 C265 400 209 431 166 425',
-      deck:'I built FracStack’s desktop app to measure the fractal dimension of an image and test how much the estimate depends on how I prepare it.',
-      body:'Choose the range of box sizes for one image, or apply the same range to a batch so the measurements are comparable. The app can repeat the analysis at several intensity thresholds, with edge detection on and off, and export the results to a CSV for comparison.',
-      artifact:{icon:'fracstack-app.png',caption:'Private desktop interface for the FracStack Python package.',
-        images:[{file:'fracstack-desktop.png',title:'Choosing the measurement range',
-          alt:'FracStack desktop interface with a processed mask beside its log–log scaling plot and fitted dimension.',
-          caption:'The fine and coarse cutoffs set which points contribute to the slope. For this branching outline, box widths from 8 to 124 pixels give a capacity dimension of 1.77.'}]}
-    },
-    {
-      id: "published-paper",
-      link: records.retinal.link,
-      deck: "The branching geometry of retinal neurons changed as they interacted with an electrode.",
-      body: "The study used in vitro images of mouse retinal neurons interacting with carbon nanotube electrodes. The finding matters for implant design because the geometry an electrode is meant to match can itself change during contact.",
-      parent:'retinal',x:724,y:398,title:'Published paper',path:'M717 423 C720 413 722 407 724 398',fork:'M724 398 C730 369 755 364 773 334'},
-    {
-      id: 'retinal-micrograph', parent: 'published-paper', title: 'Cell culturing',
-      x: 635, y: 188, path: 'M724 398 C728 361 707 345 678 316 S652 272 655 252 C659 220 647 205 635 188',
-      crown: 'M635 188 C623 171 609 169 591 157 S560 126 541 114 S497 100 467 78',
-      artifact: {
-        images: [
-          {file:'retinal-published-sem.webp', title:'Cells on the electrode',
-           alt:'Blue cell bodies and orange processes on a textured gray surface.',
-           caption:'A false-colored electron micrograph shows the culture at 17 days. Blue marks cell bodies and orange marks the processes connecting them. Scale bar, 25 µm.'},
-          {file:'retinal-fluorescence.webp', title:'The whole culture',
-           alt:'Red neurons cover a square electrode, with green glial cells concentrated around its edges.',
-           caption:'Fluorescence microscopy at 17 days shows how neurons (red) and glia (green) occupy the electrode and the surrounding surface. Scale bar, 500 µm.'},
-          {file:'electrode-sem.webp', title:'The electrode surface',
-           alt:'Two grayscale electron micrographs show a nanotube sidewall and a branching pattern viewed from above.',
-           caption:'The side view shows the vertically aligned nanotubes (10 µm scale bar). The overhead view shows a patterned electrode (250 µm scale bar). The cultures in this study grew on square electrodes.'},
-          {file:'retinal-network-trace.webp', title:'Tracing the network',
-           alt:'Thin red traces follow neuronal processes across a fluorescence micrograph.',
-           caption:'At 17 days, the red overlay follows processes identified by the tracing algorithm across the network. Scale bar, 200 µm.'}
-        ],
-        paperCredit:true
-      }
-    },
-    {
-      id: 'retinal-box-counting', parent: 'published-paper', title: 'Box counting',
-      x: 804, y: 140, sharedFork:true, path: 'M773 334 C786 311 778 292 765 270 S746 233 753 212 C763 183 800 174 804 140',
-      crown: 'M804 140 C807 113 799 103 780 88 S744 56 740 28',
-      artifact: {
-        file:'retinal-box-counting.png', paperCredit:true,
-        alt:'Two rows show a neuron in fluorescence, its isolated branching trace, and a scaling plot. The fitted dimensions are 1.18 at 7 days and 1.11 at 17 days for the two examples.',
-        caption:'Each row follows one neuron from micrograph to traced branches to a scaling plot. Counting the grid boxes touched by the trace at several box widths gives its fractal dimension from the magnitude of the log–log slope. The top row shows a neuron at 7 days in culture and the bottom row one at 17 days.'
-      }
-    },
-    {
-      id: 'retinal-morphology', parent: 'published-paper', title: 'Time evolution',
-      x: 949, y: 263, sharedFork:true, path: 'M773 334 C790 307 822 308 854 310 S906 307 924 292 S944 275 949 263',
-      crown: 'M949 263 C957 244 960 230 979 217 S1044 209 1072 182 S1108 154 1162 146',
-      artifact: {
-        file: 'retinal-morphology.png',
-        alt: 'Bar chart comparing 7 and 17 days in culture. Mean fractal dimension falls from about 1.20 to 1.10, normalized process length decreases, and convex hull area increases.',
-        caption: 'At day 17, the branches spanned a larger area on average and had a lower fractal dimension than at day 7. Each color has its own vertical scale. Error bars show the standard error of the mean.'
-      }
-    },
-    {
-      id:'microscopy-masks', parent:'nnis', title:'GAN translation',
-      x:1253,y:329,path:'M1030 388 Q1124 393 1163 365 T1253 329',
-      artifact:{
-        file:'nnis-gan-comparison.png',
-        comparison:['nnis-generated-mask.png','nnis-gan-translation.png'],
-        caption:'Slide across the generated network to see how a generative adversarial network (GAN) renders the same branches in the style of our microscope images.'
-      }
-    },
-    {
-      id:'network-growth', parent:'nnis', title:'Network growth',
-      x:1101,y:280,path:'M1030 388 Q1079 339 1101 280',
-      artifact:{
-        file:'nnis-network-growth.gif?v=green-dark',
-        alt:'Green simulated neurons extend branching processes across a dark field.',
-        caption:'A simplified simulation follows the generated cells as their branches grow across the field.'
-      }
-    },
-    {
-      id:'area-plasticity', parent:'robot', title:'Neuronal network criticality',
-      x:256,y:716,left:true,path:'M420 683 C362 684 320 714 256 716',
-      deck:'If neurons adjust their connections to maintain a firing rate, how far can a burst of spikes spread?',
-      body:'I simulated 100 spiking neurons for 1,000 seconds with a target of five spikes per second per neuron. Their firing rates settled near the target. Most bursts were small, but a few accumulated thousands of spikes. This run did not establish scale-free avalanche behavior.',
-      artifact:{images:[
-        {file:'area-plasticity.gif?v=loop',title:'Activity-dependent growth',
-          alt:'Circles expand or contract and flash green when the simulated neurons spike.',
-          caption:'Each circle grows when its neuron fires below the target rate and shrinks when it reaches or exceeds it. Overlapping area sets the strength of the connection between two neurons.'},
-        {file:'criticality-avalanche-sizes.png?v=log-log',title:'Avalanche sizes',
-          alt:'Log–log plot of avalanche size against probability density. Small bursts are common and the largest bursts form a sparse tail.',
-          caption:'Each blue point gives the density of bursts in one size bin. Size is the total spike count across consecutive 0.1-second steps with at least 50 spikes per step. Both axes use logarithmic scales.'},
-        {file:'criticality-firing-rates.png?v=low-target',title:'Firing rates at a lower target',
-          alt:'Firing-rate heatmap for 100 neurons. Yellow and blue bands vary across neurons early in the run and become greener as rates approach 0.2 spikes per second.',
-          caption:'In a separate run, I set the target to 0.2 spikes per second. Each row follows one neuron over 10,000 steps. Yellow and blue show rates above and below the target as the network adjusts.'}
-      ]}
-    },
-    {
-      id: "arduino-robot-arm",
-      link: ['Watch the demonstration', 'https://www.youtube.com/watch?v=u0LKt7FbUtw&t=104s'],
-      videoPreview: 'https://i.ytimg.com/vi/u0LKt7FbUtw/hqdefault.jpg',
-      deck: "A motion sensor supplies the input. Servo motors turn it into movement.",
-      body: "This earlier Arduino build used an MPU 6050 to track movement and drive the arm. The video shows how the physical arm follows the person controlling it.",
-      parent:'robot',x:272,y:605,title:'Arduino robot arm',left:true,path:'M420 683 C366 681 335 612 272 605'}
-  ];
-
+  const {records,tips}=portfolio;
   const notes = {...records, ...Object.fromEntries(tips.map(tip=>[tip.id,tip]))};
 
   function lineage(id) {
@@ -316,23 +89,36 @@
     button.setAttribute('aria-label', `${data.title}${tip?` — ${data.artifact?'artifact':'outcome'} of ${notes[data.parent].title}`:` — ${data.kind.toLowerCase()}`}`);
     button.setAttribute('aria-haspopup','dialog');
     button.innerHTML = `<span class="node-dot" aria-hidden="true"></span><span class="node-label"><span class="node-title">${escapeHTML(data.title)}</span>${data.subtitle?`<span class="node-sub">${escapeHTML(data.subtitle)}</span>`:''}</span>`;
-    button.addEventListener('click', () => { if (!dragged) openRecord(tip ? data.id : id); });
+    button.addEventListener('click',event=>{
+      if(dragged)return;
+      if((event.pointerType==='touch'||(event.detail>0&&lastPointer==='touch'))&&revealTouch(button))return;
+      openRecord(button.dataset.note);
+    });
     button.addEventListener('pointerenter',event=>{
       clearTimeout(hoverTimer);
-      if(event.pointerType==='touch')return;
+      if(event.pointerType==='touch'||dialog.open)return;
+      reveal(button);
+      Studio.peek(button,data);
       if(data.root)highlight(null);
       else hoverTimer=setTimeout(()=>highlight(button),140);
     });
-    button.addEventListener('pointerleave',()=>{
+    button.addEventListener('pointerleave',event=>{
+      if(event.pointerType==='touch')return;
+      Studio.hidePeek();
+      if(dialog.open)return;
+      releaseLabels();
       clearTimeout(hoverTimer);
       highlight(null);
     });
     button.addEventListener('focus',()=>{
       clearTimeout(hoverTimer);
       highlight(button);
-      ensureVisible(button);
+      if(button.matches(":focus-visible")){
+        reveal(button);
+        ensureVisible(button);
+      }
     });
-    button.addEventListener('blur',()=>{clearTimeout(hoverTimer);highlight(null);});
+    button.addEventListener('blur',()=>{clearTimeout(hoverTimer);highlight(null);releaseLabels();});
     $('#tree-nodes').append(button);
   }
   const trunkGuide=$('.trunk'),trunkLength=trunkGuide.getTotalLength();
@@ -350,8 +136,6 @@
     }
     if(!record.junction)tapered(d,startWidth,record.root?2.6:1.4,{id:`limb-${id}`,class:`branch tapered ${record.root?'root-path':''}`,'data-project':id,'data-parent':'tree-trunk','data-attachment':position},record.root?$('#root-paths'):$('#branch-paths'));
     node(id,record);
-    const option = document.createElement('option'); option.value=id; option.textContent=record.title;
-    $('#jump').append(option);
   }
   function drawTip(id, parent, path, layout={}) {
     const project=owningProject(parent);
@@ -420,7 +204,7 @@
     // Start inside the parent's centerline with its tangent, then curve away.
     twig(p.x,p.y,length,angle,depth,root,p.angle,Math.min(10,p.width*.47),parentId,parent.dataset.project||'about',p.t);
   }
-  [['limb-fracstack',486,497,73,-2.3],['limb-fracstack',548,544,68,-1.3],['limb-fracstack',378,448,61,-2.9],['limb-fluency',597,346,75,-2.6],['limb-fluency',631,388,68,-1.4],['limb-nnis',864,462,75,-1.5],['limb-nnis',908,442,64,-.7],['limb-nnis',993,402,54,-1.9],['limb-design',847,672,68,-.58],['limb-design',919,673,58,.88],['limb-robot',548,700,43,-2],['tip-box-counting',216,365,42,-2.1],['canopy-2',565,168,37,-2],['canopy-5',1179,636,41,-.88]].forEach(a=>sprout(...a,5));
+  [['limb-fracstack',486,497,73,-2.3],['limb-fracstack',548,544,68,-1.3],['limb-fracstack',378,448,61,-2.9],['limb-fluency',597,346,75,-2.6],['limb-fluency',631,388,68,-1.4],['limb-nnis',864,462,75,-1.5],['limb-nnis',908,442,64,-.7],['limb-nnis',993,402,54,-1.9],['limb-design',847,672,68,-.58],['limb-design',919,673,58,.88],['limb-area-plasticity',548,684,43,-2],['tip-box-counting',260,344,42,-2.1],['canopy-2',565,168,37,-2],['canopy-5',1179,636,41,-.88]].forEach(a=>sprout(...a,5));
   [['limb-education',580,823,66,2.6],['limb-education',470,862,56,2.5],['limb-contact',854,815,64,.6],['limb-contact',980,853,53,.5],['limb-about',735,904,38,1.8],['limb-about',723,823,57,2.1],['root-extra-0',632,867,50,2.3],['root-extra-1',819,890,45,.8],['root-extra-2',480,906,35,2.3],['root-extra-3',949,894,36,.7]].forEach(a=>sprout(...a,4,true));
 
   // Side shoots start on the same curves that carry the figure dots.
@@ -440,11 +224,11 @@
     ['crown-tip-retinal-morphology',1066,186,39,-.12,4]
   ]);
   const desktopDrawing=$('.tree-drawing').innerHTML;
-  Halftone.render($('.tree-drawing'),1440,1020);
+  const desktopScaleY=.78;
   const compactPositions={
-    'box-counting':{x:225,y:682,left:true},
-    'information-dimension':{x:251,y:806,left:true,path:'M282 730 C285 759 268 790 251 806'},
-    'fracstack-app':{x:165,y:858,left:true,path:'M282 730 C274 753 203 803 165 858'},
+    'box-counting':{x:254,y:664,left:true},
+    'information-dimension':{x:280,y:797,left:true,path:'M282 730 C249 743 290 771 280 797'},
+    'fracstack-app':{x:185,y:1013,left:true,path:'M282 730 C154 794 223 921 185 1013'},
     'network-growth':{x:475,y:464},
     'published-paper':{x:376,y:383,path:'M350 410 C353 394 366 396 376 383',fork:'M376 383 C391 359 409 361 423 331'},
     'retinal-micrograph':{x:263,y:210,left:true,path:'M376 383 C382 352 353 333 322 313 S282 287 282 260 S274 227 263 210',crown:'M263 210 C247 186 216 187 191 172 S152 136 114 130'},
@@ -452,17 +236,23 @@
     'retinal-morphology':{x:522,y:286,path:'M423 331 C437 305 459 309 481 309 S512 299 522 286',crown:'M522 286 C540 263 538 239 557 224 S607 215 626 196 S647 177 668 171'},
     retinal:{left:true},fluency:{x:282,y:350,left:true},
     nnis:{x:400,y:540,forkY:605},fracstack:{x:282,y:730,left:true},
-    design:{x:423,y:961,forkY:1010},robot:{x:282,y:1050,left:true},
-    resume:{x:180,y:1376,center:true},education:{x:130,y:1235,center:true},about:{x:355,y:1320,center:true},contact:{x:580,y:1235,center:true}
+    design:{x:437,y:962,forkY:1030},robot:{x:453,y:1400},
+    'arduino-robot-arm':{x:492,y:1310},
+    'area-plasticity':{x:286,y:1210,left:true},
+    'morphological-growth':{x:271,y:1100,left:true},
+    avalanches:{x:268,y:1310,left:true},scaling:{x:236,y:1415,left:true},
+    'correlation-dimension':{x:272,y:883,left:true},lacunarity:{x:245,y:945,left:true},
+    resume:{x:180,y:1776,center:true},education:{x:130,y:1635,center:true},about:{x:355,y:1720,center:true},contact:{x:580,y:1635,center:true}
   };
-  let compactLayout=false,sceneWidth=1440,sceneHeight=1020;
+  let compactLayout,sceneWidth,sceneHeight;
   const annotations={
-    fracstack:{x:265,y:490,align:'right',width:245},
-    fluency:{x:390,y:144,align:'right',width:260},
+    fracstack:{x:445,y:302,align:'center',width:240,anchor:'bottom'},
+    fluency:{x:390,y:108,align:'right',width:342},
     retinal:{x:913,y:475,align:'left',width:420},
-    nnis:{x:1260,y:405,align:'left',width:160},
-    design:{x:1220,y:664,align:'left',width:200},
-    robot:{x:420,y:583,align:'center',width:240,anchor:'bottom'},
+    nnis:{x:1230,y:405,align:'left',width:194},
+    design:{x:1220,y:572,align:'left',width:200},
+    'area-plasticity':{x:388,y:530,align:'center',width:275,anchor:'bottom'},
+    robot:{x:1002,y:764,align:'center',width:214},
     resume:{x:578,y:965,align:'center',width:160},education:{x:390,y:828,align:'right',width:245},
     about:{x:735,y:1000,align:'center',width:280},
     contact:{x:1100,y:820,align:'left',width:275}
@@ -472,8 +262,9 @@
     drawing.querySelector('.annotation-leaders')?.remove();
     if(compactLayout)return;
     const leaders=svgEl('g',{class:'annotation-leaders'},drawing);
-    for(const [id,label] of Object.entries(annotations)){
-      const button=scene.querySelector(`.annotated-node[data-project="${id}"]`),point=records[id];
+    for(const [id,anchor] of Object.entries(annotations)){
+      const label={...anchor,y:anchor.y*desktopScaleY};
+      const button=scene.querySelector(`.annotated-node[data-project="${id}"]`),point=button.dataset;
       button.style.setProperty('--label-x',`${label.x-point.x+10}px`);
       button.style.setProperty('--label-y',`${label.y-point.y+22}px`);
       button.style.setProperty('--label-width',`${label.width}px`);
@@ -483,15 +274,16 @@
     }
   }
   function placeNode(button,point) {
-    button.style.left=`${point.x}px`;button.style.top=`${point.y}px`;
-    button.dataset.x=point.x;button.dataset.y=point.y;
+    const y=compactLayout?point.y:point.y*desktopScaleY;
+    button.style.left=`${point.x}px`;button.style.top=`${y}px`;
+    button.dataset.x=point.x;button.dataset.y=y;
     button.classList.toggle('left-label',!!point.left);
     button.classList.toggle('center-label',!!point.center);
   }
   function layoutTree(compact) {
     if(compact===compactLayout)return;
     compactLayout=compact;
-    sceneWidth=compact?720:1440;sceneHeight=compact?1490:1020;
+    sceneWidth=compact?720:1440;sceneHeight=compact?1890:Math.ceil(1090*desktopScaleY);
     scene.style.width=`${sceneWidth}px`;scene.style.height=`${sceneHeight}px`;
     scene.classList.toggle('compact',compact);
     const drawing=$('.tree-drawing');
@@ -499,13 +291,19 @@
     drawing.innerHTML=desktopDrawing;
     const projectButtons=[...scene.querySelectorAll('.tree-node:not(.tip)')];
     const tipButtons=[...scene.querySelectorAll('.tree-node.tip')];
-    if(!compact){projectButtons.forEach(button=>placeNode(button,records[button.dataset.project]));tipButtons.forEach((button,i)=>placeNode(button,tips[i]));Halftone.render(drawing,sceneWidth,sceneHeight);return;}
+    if(!compact){
+      projectButtons.forEach(button=>placeNode(button,records[button.dataset.project]));
+      tipButtons.forEach((button,i)=>placeNode(button,tips[i]));
+      $('.ground').setAttribute('transform',`scale(1 ${desktopScaleY})`);
+      Studio.moveTree(Halftone.render(drawing,sceneWidth,sceneHeight,desktopScaleY),compact);
+      return;
+    }
     for(const id of ['fine-branches','branch-paths','root-paths','tip-paths','growth-marks'])$(`#${id}`).replaceChildren();
     seed=419;twigId=0;
     $('.trunk-group').replaceChildren();
-    $('.ground').setAttribute('d','M20 1140 Q180 1135 350 1140 T700 1140');
-    $('.earth-wash').setAttribute('d','M20 1140 Q180 1135 350 1140 T700 1140 V1490 H20Z');
-    const trunkD='M350 1146 C330 1040 362 942 350 850 C338 758 363 650 350 550 C343 490 343 448 350 410';
+    $('.ground').setAttribute('d','M20 1540 Q180 1535 350 1540 T700 1540');
+    $('.earth-wash').setAttribute('d','M20 1540 Q180 1535 350 1540 T700 1540 V1890 H20Z');
+    const trunkD='M350 1546 C330 1040 362 942 350 850 C338 758 363 650 350 550 C343 490 343 448 350 410';
     tapered(trunkD,27,3,{id:'tree-trunk',class:'trunk-solid'},$('.trunk-group'));
     projectButtons.forEach(button=>{
       const id=button.dataset.project,record=records[id],p=compactPositions[id];
@@ -516,7 +314,7 @@
         return;
       }
       placeNode(button,p);
-      const d=record.root?`M350 1146 C350 1190 ${p.x} ${p.y-65} ${p.x} ${p.y}`:`M350 ${p.forkY ?? p.y+90} C350 ${p.y+40} ${p.x} ${p.y+45} ${p.x} ${p.y}`;
+      const d=record.root?`M350 1546 C350 1590 ${p.x} ${p.y-65} ${p.x} ${p.y}`:`M350 ${p.forkY ?? p.y+90} C350 ${p.y+40} ${p.x} ${p.y+45} ${p.x} ${p.y}`;
       const joined=attachedPath(d,'tree-trunk',!!record.root);
       tapered(joined.d,record.root?15:record.secondary?5:10,1.6,{id:`limb-${id}`,class:`branch tapered${record.root?' root-path':''}`,'data-project':id,'data-parent':'tree-trunk','data-attachment':joined.t},record.root?$('#root-paths'):$('#branch-paths'));
       if(!record.root&&!record.secondary)sprout(`limb-${id}`,350,p.y+78,32,p.left?-2.4:-.7,3);
@@ -524,21 +322,21 @@
     tipButtons.forEach((button,i)=>{
       const tip=tips[i],p=compactPositions[tip.parent];
       const point=compactPositions[tip.id] || {x:p.left?245:475,y:p.y+(tip.parent==='nnis'?72:-70),left:!!p.left};
-      if(tip.parent==='robot')point.y=tip.id==='area-plasticity'?1125:990;
+      
       placeNode(button,point);
       const bend=(point.y-p.y)*.55;
       drawTip(button.dataset.target,tip.parent,point.path || `M${p.x} ${p.y} C${p.x} ${p.y+bend} ${point.x} ${point.y-bend} ${point.x} ${point.y}`,point);
     });
     [
-      ['M350 1140 C320 1215 255 1265 225 1355',13,1],
-      ['M350 1140 C385 1220 435 1275 493 1370',13,1],
-      ['M287 1241 C250 1280 165 1310 102 1335',7,1],
-      ['M413 1249 C455 1285 559 1290 621 1335',7,1]
+      ['M350 1540 C320 1615 255 1665 225 1755',13,1],
+      ['M350 1540 C385 1620 435 1675 493 1770',13,1],
+      ['M287 1641 C250 1680 165 1710 102 1735',7,1],
+      ['M413 1649 C455 1685 559 1690 621 1735',7,1]
     ].forEach(([d,start,end],index)=>{
       const parentId=index<2?(index?'limb-contact':'limb-education'):`root-extra-${index-2}`,joined=attachedPath(d,parentId);
       tapered(joined.d,start,end,{id:`root-extra-${index}`,class:'branch tapered root-path','data-project':'about','data-parent':parentId,'data-attachment':joined.t},$('#root-paths'));
     });
-    [['root-extra-0',225,1300,48,2],['root-extra-1',493,1310,45,.9],['limb-education',130,1235,46,2],['limb-contact',580,1235,46,1],['limb-about',355,1320,45,1.5]].forEach(a=>sprout(...a,4,true));
+    [['root-extra-0',225,1700,48,2],['root-extra-1',493,1710,45,.9],['limb-education',130,1635,46,2],['limb-contact',580,1635,46,1],['limb-about',355,1720,45,1.5]].forEach(a=>sprout(...a,4,true));
     crownTwigs([
       ['tip-retinal-micrograph',288,279,32,-1.25,4],
       ['crown-tip-retinal-micrograph',212,182,34,-1.75,4],
@@ -547,7 +345,7 @@
       ['crown-tip-retinal-morphology',554,228,43,-1.32,5],
       ['crown-tip-retinal-morphology',623,199,25,-.15,4]
     ]);
-    Halftone.render(drawing,sceneWidth,sceneHeight);
+    Studio.moveTree(Halftone.render(drawing,sceneWidth,sceneHeight),compact);
   }
 
   let lingerTimer;
@@ -570,6 +368,7 @@
         segment==='roots' || route.has(segment) ||
         (segment.startsWith('trunk:') && Number(segment.slice(6))<=fork)
       );
+      if(onRoute)path.style.setProperty('--delay',path.dataset.wave*26+'ms');
       path.classList.toggle('lit',onRoute);
     }
     for(const node of scene.querySelectorAll('.tree-node')){
@@ -582,13 +381,75 @@
 
   const dialog=$('#detail');
   let returnFocus=null, viewedNote=null;
-  const motif=Halftone.swatch(420,116,8);
+
+  // Keep label geometry stable for the reading camera and keyboard navigation.
+  const peripherals=[...scene.querySelectorAll('.tip:not([data-note="published-paper"])')];
+  const descendants=new Map();
+  for(const tip of peripherals){
+    tip.classList.add('peripheral');
+    for(const id of lineage(tip.dataset.note).slice(0,-1)){
+      if(!descendants.has(id))descendants.set(id,[]);
+      descendants.get(id).push(tip);
+    }
+  }
+  let activeBranch=null,releaseTimer,lastPointer;
+  function reveal(button){
+    clearTimeout(releaseTimer);
+    releaseTimer=null;
+    if(activeBranch===button)return;
+    activeBranch=button;
+    const children=descendants.get(button?.dataset.note);
+    for(const tip of peripherals){
+      tip.classList.toggle('revealed',tip===button||!!children?.includes(tip));
+    }
+  }
+  function releaseLabels(){
+    if(releaseTimer||!activeBranch)return;
+    // Allow time to cross the gap between a branch title and one of its tips.
+    releaseTimer=setTimeout(()=>{
+      const focused=scene.querySelector('.tree-node:focus-visible');
+      reveal(focused);
+    },descendants.has(activeBranch.dataset.note)?650:180);
+  }
+  function revealTouch(button){
+    const children=descendants.get(button.dataset.note);
+    if(!button.classList.contains('peripheral')&&!children)return false;
+    if(activeBranch===button || button.classList.contains('revealed') ||
+       (children||[button]).every(t=>t.classList.contains('zoom-label')))return false;
+    reveal(button);
+    highlight(button);
+    $('#map-status').textContent=notes[button.dataset.note].title+'. Tap again to open.';
+    return true;
+  }
+  viewport.addEventListener('pointermove',event=>{
+    if(event.pointerType==='touch'||dialog.open||event.buttons||event.target.closest('.tree-node'))return;
+    const bounds=viewport.getBoundingClientRect();
+    let nearest=null,distance=38;
+    for(const tip of peripherals){
+      const dx=bounds.left+offsetX+tip.dataset.x*scale-event.clientX;
+      const dy=bounds.top+offsetY+tip.dataset.y*scale-event.clientY;
+      const gap=Math.hypot(dx,dy);
+      if(gap<distance){nearest=tip;distance=gap}
+    }
+    if(nearest)reveal(nearest);
+    else releaseLabels();
+  });
+  viewport.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')releaseLabels()});
+  viewport.addEventListener('pointerdown',e=>{
+    lastPointer=e.pointerType;
+    if(!e.target.closest('.tree-node')){reveal(null);highlight(null)}
+  });
+  
   function showDialog() {
+    reveal(null);
     clearTimeout(lingerTimer);
     clearTimeout(hoverTimer);
+    Studio.hidePeek();
+    $('#copy-link').hidden=!viewedNote;
+    $('#copy-link').textContent='Copy link';
     if (!dialog.open) {returnFocus=document.activeElement;dialog.showModal();}
     dialog.scrollTop=0;
-    $('#close-detail').focus();
+    $('#close-detail').focus({preventScroll:true});
   }
   function linkMarkup(link) {
     const external=link[1].startsWith('https:');
@@ -601,6 +462,35 @@
       history[method]({treeNote:true},'', '#'+id);
     }
     showRecord(id);
+  }
+  function mountLacunarity(){
+    // Box width and lacunarity exported by FracStack for the sample tree.
+    // Each frame maps the foreground fraction at every valid window position.
+    const samples=[[1,3.55254],[2,3.43570],[4,3.26420],[8,2.96487],[15,2.54069],
+      [29,2.11272],[56,1.65736],[110,1.26168],[216,1.07073],[423,1.01627]];
+    const figure=document.createElement('figure');
+    figure.className='work-example lacunarity';
+    figure.innerHTML=`
+      <h3>Measuring gaps with lacunarity</h3>
+      <div class="example-pair">
+        <div><div class="mass-field" role="img" aria-label="Binary branching tree with an example sampling window"><i></i></div><span>Sample tree</span></div>
+        <div><div class="mass-field density" role="img" aria-label="Foreground coverage across window positions"></div><span>Local coverage</span></div>
+      </div>
+      <div class="field-reading"><label for="window-size">Box width</label><output for="window-size"></output></div>
+      <input id="window-size" type="range" min="0" max="${samples.length-1}" value="6" aria-describedby="coverage-key">
+      <figcaption id="coverage-key">Change the box width to see how much of the tree falls inside the box at each position. Lighter areas have more coverage. As coverage becomes more uniform, lacunarity (Λ) approaches 1.</figcaption>`;
+    const slider=figure.querySelector('input');
+    function update(){
+      const index=slider.valueAsNumber;
+      const [width,value]=samples[index];
+      figure.querySelector('i').style.width=width/846*100+'%';
+      figure.querySelector('.density').style.backgroundPositionY=index/(samples.length-1)*100+'%';
+      figure.querySelector('output').textContent=width+' px · Λ '+value.toFixed(2);
+      slider.setAttribute('aria-valuetext',width+' pixels, lacunarity '+value.toFixed(2));
+    }
+    slider.addEventListener('input',update);
+    update();
+    $('#detail-content .panel-tags, #detail-content .paper-figure').before(figure);
   }
   function artifactMarkup(artifact,title){
     const icon=artifact.icon ? `<figure class="work-example app-icon"><img src="artifacts/${escapeHTML(artifact.icon)}" alt="FracStack desktop app icon"><figcaption>${escapeHTML(artifact.caption)}</figcaption></figure>` : '';
@@ -624,7 +514,7 @@
           <a href="${src}" target="_blank" rel="noopener">Open original pair ↗</a>
         </figure>`;
       }
-      const content=`<a href="${src}" target="_blank" rel="noopener" aria-label="Open full size: ${label}">
+      const content=image.video?`<video playsinline muted loop preload="none" aria-label="${escapeHTML(image.alt)}" src="artifacts/${image.video}" poster="${src}"></video><button class="film-toggle">Play animation</button>`:`<a href="${src}" target="_blank" rel="noopener" aria-label="Open full size: ${label}">
         <img src="${src}" alt="${escapeHTML(image.alt)}"><span>View full size ↗</span>
       </a>`;
       return `<figure class="work-example paper-figure">
@@ -649,14 +539,15 @@
   function showRecord(id) {
     const record=notes[id];
     if(!record)return;
+    Studio.clear();
     viewedNote=id;
     const trail=lineage(id).slice(0,-1).map(key=>
         `<a data-open="${key}" href="#${key}">${escapeHTML(notes[key].title)}</a>`
       ).join(' <span aria-hidden="true">/</span> ');
     const breadcrumbs=trail?`<nav class="note-lineage" aria-label="Project lineage">${trail}</nav>`:'';
     if(record.parent){
-      $('#panel-kind').textContent=record.artifact?'':'OUTCOME';
-      $('#detail-content').innerHTML=`${record.artifact?.file || record.artifact?.images || record.artifact?.icon?'':motif}
+      $('#panel-kind').textContent=record.artifact?'':record.videoPreview?'DEMONSTRATION':'PUBLICATION';
+      $('#detail-content').innerHTML=`
         ${breadcrumbs}
         <h2 id="detail-title">${escapeHTML(record.title)}</h2>
         ${record.deck?`<p class="deck">${escapeHTML(record.deck)}</p><p>${escapeHTML(record.body)}</p>`:''}
@@ -670,7 +561,7 @@
       $('#detail-content').innerHTML=`<h2 id="detail-title">${escapeHTML(record.title)}</h2>${linkMarkup(record.link)}`;
     }else{
       $('#panel-kind').textContent=record.kind;
-      $('#detail-content').innerHTML=`${record.samples?'':motif}${breadcrumbs}<h2 id="detail-title">${escapeHTML(record.title)}</h2>${record.deck?`<p class="deck">${escapeHTML(record.deck)}</p>`:''}<p>${escapeHTML(record.body)}</p>${record.outputs?`<h3>${escapeHTML(record.outputTitle).toUpperCase()}</h3><ul>${record.outputs.map(output=>`<li>${escapeHTML(output)}</li>`).join('')}</ul>`:''}<div class="panel-tags">${record.tags.map(tag=>`<span>${escapeHTML(tag)}</span>`).join('')}</div>${record.link?linkMarkup(record.link):''}${record.extraLinks?record.extraLinks.map(linkMarkup).join(''):''}<h3>Related entries</h3><div class="related-links">${record.related.map(key=>`<button data-open="${key}">${escapeHTML(records[key].title)} <span aria-hidden="true">→</span></button>`).join('')}</div>`;
+      $('#detail-content').innerHTML=`${breadcrumbs}<h2 id="detail-title">${escapeHTML(record.title)}</h2>${record.deck?`<p class="deck">${escapeHTML(record.deck)}</p>`:''}<p>${escapeHTML(record.body)}</p>${record.outputs?`<h3>${escapeHTML(record.outputTitle).toUpperCase()}</h3><ul>${record.outputs.map(output=>`<li>${escapeHTML(output)}</li>`).join('')}</ul>`:''}<div class="panel-tags">${record.tags.map(tag=>`<span>${escapeHTML(tag)}</span>`).join('')}</div>${record.link?linkMarkup(record.link):''}${record.extraLinks?record.extraLinks.map(linkMarkup).join(''):''}<h3>Related entries</h3><div class="related-links">${record.related.map(key=>`<button data-open="${key}">${escapeHTML(records[key].title)} <span aria-hidden="true">→</span></button>`).join('')}</div>`;
     }
     const preview=$('#detail-content .play-demo');
     if(preview)preview.addEventListener('click',()=>{
@@ -728,29 +619,55 @@
           <img src="${src}" alt="${escapeHTML(alt)}" referrerpolicy="no-referrer"><span>Explore the chapel ↗</span>
         </a><figcaption>${escapeHTML(caption)} <small>${escapeHTML(credit)}</small></figcaption></figure>`);
     }
-    const children=tips.filter(tip=>tip.parent===id);
+    if(id==='fracstack'||id==='lacunarity')mountLacunarity();
+    const children=[...tips.filter(tip=>tip.parent===id),...Object.entries(records).filter(([,r])=>r.upstream===id).map(([id,r])=>({...r,id}))];
     if(children.length){
-      const links=children.map(tip=>
-        `<button data-open="${tip.id}">${escapeHTML(tip.title)} <span aria-hidden="true">→</span></button>`
-      ).join('');
-      const markup=`<div class="related-links">${links}</div>`;
+      const links=children.map(tip=>{
+        const file=tip.artifact?.panels?.[0][0] || tip.artifact?.images?.[0].file || tip.artifact?.file;
+        const preview=(id==='published-paper' || id==='fracstack' || id==='area-plasticity' || id==='nnis') && file
+          ? `<img src="artifacts/${escapeHTML(file)}" alt="">` : '';
+        return `<button data-open="${tip.id}">${preview}${escapeHTML(tip.title)} <span aria-hidden="true">→</span></button>`;
+      }).join('');
+      const markup=`<div class="related-links note-children">${links}</div>`;
       const tags=$('#detail-content .panel-tags');
       if(tags)tags.insertAdjacentHTML('beforebegin',markup);
       else $('#detail-content').insertAdjacentHTML('beforeend',markup);
     }
+    Studio.decorate(id,record,notes,tips);
     $('#detail-content').querySelectorAll('[data-open]').forEach(item=>item.addEventListener('click',event=>{
       if(item.tagName==='A' && (event.ctrlKey||event.metaKey||event.shiftKey||event.altKey))return;
       event.preventDefault();
       openRecord(item.dataset.open);
     }));
+    const lineageNav=$('#detail-content .note-lineage');
+    if(lineageNav && record.artifact)$('#panel-kind').replaceChildren(lineageNav);
     showDialog();
+    camera(id);
   }
   function openIndex() {
+    Studio.clear();
     viewedNote=null;
-    $('#panel-kind').textContent='PORTFOLIO / INDEX';
-    $('#detail-content').innerHTML=`<h2 id="detail-title">Research & projects</h2>${['research','side','background'].map(group=>`<h3>${group==='background'?'BACKGROUND':group==='side'?'SIDE PROJECTS':'RESEARCH'}</h3>${Object.entries(records).filter(([,r])=>group==='background'?r.root:group==='side'?r.secondary:!r.root&&!r.secondary).map(([id,r])=>`<button class="index-item" data-open="${id}"><span>${escapeHTML(r.title)}<small>${escapeHTML(r.kind)}</small></span><span aria-hidden="true">→</span></button>`).join('')}`).join('')}`;
+    $('#panel-kind').textContent='INDEX';
+    const groups=[
+      ['Research & projects',Object.keys(records).filter(id=>!records[id].root)],
+      ['About',Object.keys(records).filter(id=>records[id].root)]
+    ];
+    function indexEntry(id){
+      const children=tips.filter(tip=>owningProject(tip.id)===id);
+      const links=children.map(tip=>
+        `<button data-open="${tip.id}">${escapeHTML(tip.title)}</button>`
+      ).join('');
+      return `<div class="index-entry">
+        <button class="index-item" data-open="${id}">${escapeHTML(records[id].title)} <span aria-hidden="true">↗</span></button>
+        ${links?`<div class="index-children">${links}</div>`:''}
+      </div>`;
+    }
+    $('#detail-content').innerHTML=groups.map(([name,ids],i)=>
+      `<section class="index-section"><h2 ${i===0?'id="detail-title"':''}>${name}</h2>${ids.map(indexEntry).join('')}</section>`
+    ).join('');
     $('#detail-content').querySelectorAll('[data-open]').forEach(button=>button.addEventListener('click',()=>openRecord(button.dataset.open)));
     showDialog();
+    Studio.search(notes);
   }
   function closeNotes(){
     if(history.state?.treeNote && Object.hasOwn(notes,location.hash.slice(1)))history.back();
@@ -770,7 +687,15 @@
   dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeNotes();}});
   dialog.addEventListener('close',()=>{
     if(dialog.open)return;
-    $('#detail-content .demo-player')?.remove();
+    Studio.clear();
+    $('#detail-content').replaceChildren();
+    scene.classList.add('returning');
+    scene.classList.remove('reading');
+    scene.querySelector('.current')?.classList.remove('current');
+    Studio.syncMotion();
+    setTimeout(()=>scene.classList.remove('returning'),700);
+    dialog.classList.remove('reading');
+    render();
     if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true});
     clearTimeout(hoverTimer);
     const selected=viewedNote && scene.querySelector(`[data-note="${viewedNote}"]`);
@@ -782,8 +707,6 @@
   });
   $('#open-index').addEventListener('click',openIndex);
   $('#start-roots').addEventListener('click',()=>openRecord('about'));
-  $('#jump').addEventListener('change',event=>{if(event.target.value){focusBranch(event.target.value);openRecord(event.target.value);event.target.value='';}});
-
   // Pan and zoom use the same coordinates as the SVG and HTML buttons.
   let scale=1,offsetX=0,offsetY=0,minScale=.25;
   let dragged=false;
@@ -793,29 +716,40 @@
   function constrain() {
     const w=viewport.clientWidth,h=viewport.clientHeight;
     offsetX=sceneWidth*scale<=w?(w-sceneWidth*scale)/2:clamp(offsetX,w-sceneWidth*scale-90,90);
-    offsetY=sceneHeight*scale<=h?(h-sceneHeight*scale)/2-30:clamp(offsetY,h-sceneHeight*scale-80,80);
+    offsetY=sceneHeight*scale<=h?(h-sceneHeight*scale)/2:clamp(offsetY,h-sceneHeight*scale-80,80);
   }
   function render() {
     constrain();
     scene.style.setProperty('--map-scale',scale);
     scene.style.transform=`translate(${offsetX}px,${offsetY}px) scale(${scale})`;
     viewport.classList.toggle('is-zoomed',scale>minScale+.001);
+    // A single zoom step reveals the whole visible set. During continuous
+    // zoom, reveal the nearer dots first, then those toward the edge.
+    const w=viewport.clientWidth,h=viewport.clientHeight;
+    for(const tip of peripherals){
+      const dx=(offsetX+tip.dataset.x*scale)/w-.5;
+      const dy=(offsetY+tip.dataset.y*scale)/h-.5;
+      tip.classList.toggle('zoom-label',scale/minScale>=1.06+Math.min(.16,Math.hypot(dx,dy)*.24));
+    }
     $('#zoom-out').disabled=scale<=minScale+.001;
     $('#zoom-in').disabled=scale>=1.8;
   }
   function fit() {
+    reveal(null);
     const compact=window.matchMedia('(max-width:800px)').matches;
     layoutTree(compact);
-    // Fit primarily to page width; let the page grow vertically instead of
-    // shrinking the tree and all its labels to a short browser viewport.
-    viewport.style.height=compact?`${(viewport.clientWidth-24)/sceneWidth*sceneHeight+130}px`:`${Math.min((viewport.clientWidth-40)/sceneWidth,1.15)*sceneHeight+140}px`;
-    const w=viewport.clientWidth,h=viewport.clientHeight;
-    minScale=Math.min((w-24)/sceneWidth,(h-85)/sceneHeight,1.2);
+    const w=viewport.clientWidth;
+    const available=window.innerHeight-viewport.getBoundingClientRect().top-window.scrollY;
+    const fullWidth=Math.min((w-(compact?18:40))/sceneWidth,1.2);
+    minScale=compact?fullWidth:clamp(available/sceneHeight,fullWidth*.88,fullWidth);
+    viewport.style.height=`${Math.ceil(sceneHeight*minScale)}px`;
     scale=minScale;
-    offsetX=(w-sceneWidth*scale)/2;offsetY=(h-85-sceneHeight*scale)/2;
+    offsetX=(w-sceneWidth*scale)/2;
+    offsetY=0;
     render();
     layoutAnnotations();
-    $('#map-status').textContent='Showing the whole tree. Use Find a branch or Index to read any entry.';
+    if(dialog.open && viewedNote)camera(viewedNote);
+    $('#map-status').textContent='Showing the whole tree. Use the index to read any entry.';
   }
   function zoom(factor,cx=viewport.clientWidth/2,cy=viewport.clientHeight/2) {
     const next=clamp(scale*factor,minScale,1.8);
@@ -823,15 +757,41 @@
     offsetY=cy-(cy-offsetY)*next/scale;
     scale=next;render();
   }
-  function focusBranch(id) {
-    const record=compactLayout?compactPositions[id]:records[id];
-    scale=Math.max(minScale,compactLayout?.85:1);
-    offsetX=viewport.clientWidth/2-record.x*scale;
-    offsetY=viewport.clientHeight*.55-record.y*scale;
-    render();
+  // The reading camera never mutates the visitor's pan and zoom.
+  function camera(id){
+    const button=scene.querySelector('[data-note="'+id+'"]');
+    if(!button)return;
+    dialog.classList.add('reading');
+    scene.classList.add('reading');
+    Studio.syncMotion();
+    scene.querySelector('.current')?.classList.remove('current');
+    button.classList.add('current','seen');
+    for(const leader of scene.querySelectorAll('.annotation-leaders path')){
+      leader.classList.toggle('selected-leader',leader.dataset.project===id);
+    }
+    highlight(button);
+    const box=viewport.getBoundingClientRect();
+    const bottomSheet=window.innerWidth<=800;
+    let z=bottomSheet?minScale*1.4:Math.min(2.15,Math.max(scale*1.18,minScale*(innerWidth<1100?1.32:1.5)));
+    const label=button.querySelector('.node-label');
+    const x=+button.dataset.x,y=+button.dataset.y;
+    const space=bottomSheet?box.width:window.innerWidth-dialog.offsetWidth-box.left;
+    const lx=compactLayout?0:parseFloat(button.style.getPropertyValue('--label-x'))-10;
+    const align=button.dataset.labelAlign;
+    const mid=lx+label.offsetWidth*(align==='left'?.5:align==='right'?-.5:0);
+    const local=bottomSheet||button.classList.contains('tip');
+    const side=button.classList.contains('left-label')?1:-1;
+    let shift=local?(button.classList.contains('center-label')?0:side*Math.min(space*.30,label.offsetWidth*z*.5)):clamp(-mid*z*.58,-space*.28,space*.28);
+    if(!local){
+      const left=Math.min(-14,mid-label.offsetWidth/2),right=Math.max(14,mid+label.offsetWidth/2);
+      z=Math.min(z,(space-44)/(right-left));
+      shift=clamp(shift,22-space/2-left*z,space/2-22-right*z);
+    }
+    const cy=bottomSheet?innerHeight*.11-box.top:Math.min(box.height*.5,innerHeight*.51-box.top);
+    scene.style.transform='translate('+(space*.5+shift-x*z)+'px,'+(cy-y*z)+'px) scale('+z+')';
   }
   function ensureVisible(element) {
-    if(dialog.open)return;
+    if(dialog.open || scene.classList.contains('reading') || scale<=minScale+.001)return;
     const rect=element.getBoundingClientRect(),bounds=viewport.getBoundingClientRect();
     if(rect.left<bounds.left+15||rect.right>bounds.right-15||rect.top<bounds.top+15||rect.bottom>bounds.bottom-90) {
       offsetX+=bounds.left+bounds.width/2-(rect.left+rect.width/2);
@@ -870,7 +830,18 @@
     else if(event.key==='0'){event.preventDefault();fit();}
     else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)){event.preventDefault();offsetX+=event.key==='ArrowLeft'?70:event.key==='ArrowRight'?-70:0;offsetY+=event.key==='ArrowUp'?70:event.key==='ArrowDown'?-70:0;render();}
   });
-  new ResizeObserver(fit).observe(viewport);
+  Studio.init();
+  let lastWidth;
+  new ResizeObserver(()=>{
+    if(lastWidth===viewport.clientWidth)return;
+    lastWidth=viewport.clientWidth;
+    fit();
+  }).observe(viewport);
+  document.fonts.ready.then(layoutAnnotations);
+  window.addEventListener('resize',()=>{
+    if(!compactLayout && scale===minScale)fit();
+    if(dialog.open && viewedNote)camera(viewedNote);
+  });
   fit();
   const initialId=location.hash.slice(1);
   if(Object.hasOwn(notes,initialId)){

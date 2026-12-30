@@ -10,26 +10,47 @@
   <title>Aiden Dillon — Research & Projects</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tree.css?v=retinal-junction">
-  <script src="halftone.js?v=shaded-fork" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=DM+Serif+Text:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tree.css">
+  <script src="halftone.js" defer></script>
   <script src="fractal-slider.js" defer></script>
-  <script src="tree.js?v=fracstack-workflow" defer></script>
+  <link rel="stylesheet" href="studio.css">
+  <meta property="og:title" content="Aiden Dillon — Fractals, neurons, and machine vision">
+  <meta property="og:description" content="Explore interactive research in fractal geometry, retinal neurons and computer vision.">
+  <meta property="og:image" content="https://apdill.com/artifacts/research-tree.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="projects.js" defer></script>
+  <script src="instances.js" defer></script>
+  <script src="activity.js" defer></script>
+  <script src="lab.js" defer></script>
+  <script src="studio.js" defer></script>
+  <script src="tree.js"  defer></script>
 </head>
 <body>
   <a class="skip-link" href="#map-tools">Skip to tree navigation</a>
   <header class="site-header">
-    <a class="wordmark" href="index.html" aria-label="Aiden Dillon, tree home"><span>Aiden Dillon<span class="wordmark-sub">PHYSICS PH.D. CANDIDATE</span></span></a>
-    <div class="header-note">University of Oregon</div>
-    <a class="contact-link" href="mailto:aidend@uoregon.edu">Contact <span aria-hidden="true">↗</span></a>
+    <a class="wordmark" href="index.html">Aiden Dillon</a>
+    <div class="affiliation">Physics Ph.D. candidate<br> University of Oregon</div>
+    <nav aria-label="Main">
+      <button id="start-roots">About me</button>
+      <a class="contact-link" href="mailto:aidend@uoregon.edu">Contact <span aria-hidden="true">↗</span></a>
+      <button id="open-index" aria-haspopup="dialog"><span class="list-icon" aria-hidden="true"></span>Index</button>
+    </nav>
   </header>
 
   <main>
     <div class="map-shell">
       <div class="introduction">
-        <p class="eyebrow">RESEARCH & PROJECTS</p>
         <h1>Fractals, neurons, and machine vision.</h1>
-        <button class="text-button" id="start-roots">About me <span aria-hidden="true">↘</span></button>
+        <div class="map-toolbar" id="map-tools" tabindex="-1">
+          <button id="motion" aria-pressed="true" aria-label="Tree motion">Pause motion</button>
+          <div class="view-tools" role="group" aria-label="Tree view controls">
+            <button id="zoom-out" aria-label="Zoom out">−</button>
+            <button id="reset-view" title="Show the whole tree" aria-label="Show the whole tree"><span class="fit-icon" aria-hidden="true"></span></button>
+            <button id="zoom-in" aria-label="Zoom in">+</button>
+          </div>
+        </div>
       </div>
 
       <div class="map-viewport" id="map" role="region" aria-label="Interactive tree of research projects and background" aria-describedby="map-help" tabindex="0">
@@ -52,26 +73,18 @@
         </div>
       </div>
 
-      <div class="map-toolbar" id="map-tools" tabindex="-1">
-        <div class="view-tools" aria-label="Tree view controls">
-          <button id="zoom-out" aria-label="Zoom out">−</button>
-          <button id="reset-view" title="Show the whole tree">Whole tree</button>
-          <button id="zoom-in" aria-label="Zoom in">+</button>
-        </div>
-        <label class="jump-label"><span class="sr-only">Jump to a branch or root</span><select id="jump"><option value="">Find a branch…</option></select></label>
-        <button class="index-button" id="open-index">Index <span aria-hidden="true">☷</span></button>
-      </div>
-      <p class="sr-only" id="map-help">Select a node to read more. Drag to pan. + / − to zoom.</p>
+      <p class="sr-only" id="map-help">Hover or focus a project to reveal its branches. On touchscreens, tap to reveal labels, then tap again to open. Drag to pan. Zoom with plus and minus.</p>
       <p class="sr-only" id="map-status" role="status" aria-live="polite"></p>
     </div>
     <noscript><p class="no-script">The interactive tree needs JavaScript. <a href="classic.html">Read the full portfolio here.</a></p></noscript>
   </main>
 
-  <footer class="site-footer"><span>© 2026 AIDEN DILLON</span><a href="classic.html">Classic view <span aria-hidden="true">↗</span></a></footer>
+  <footer class="site-footer"><span>© 2026 Aiden Dillon</span><a href="research/index.html">Reading view</a><a href="classic.html">Classic view <span aria-hidden="true">↗</span></a></footer>
 
   <dialog class="detail-panel" id="detail" aria-labelledby="detail-title">
-    <div class="panel-top"><span class="eyebrow" id="panel-kind">PROJECT NOTES</span><button id="close-detail" class="close-button" aria-label="Close project notes">×</button></div>
+    <div class="panel-top"><span class="eyebrow" id="panel-kind">PROJECT NOTES</span><button id="copy-link">Copy link</button><button id="close-detail" class="close-button" aria-label="Close project notes">×</button></div>
     <div id="detail-content"></div>
   </dialog>
+
 </body>
 </html>

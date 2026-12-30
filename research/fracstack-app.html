@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop App · Aiden Dillon</title><meta name="description" content="How much does a measurement change when I change the way I process an image?">
+<link rel="canonical" href="https://apdill.com/research/fracstack-app.html"><link rel="icon" href="../fork.svg">
+<meta property="og:title" content="Desktop App · Aiden Dillon"><meta property="og:description" content="How much does a measurement change when I change the way I process an image?">
+<meta property="og:type" content="article"><meta property="og:url" content="https://apdill.com/research/fracstack-app.html">
+<meta property="og:image" content="https://apdill.com/artifacts/research-tree.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>body{font:18px/1.6 system-ui;margin:0 auto;max-width:680px;background:#ffeadb;color:#211c19;padding:6vw 6vw 10vw}a{color:#933616;text-underline-offset:4px}header{display:flex;justify-content:space-between;font-size:16px;padding-bottom:1em;border-bottom:1px solid #b18c76}h1{font:normal clamp(38px,6vw,62px)/1.05 Georgia;letter-spacing:-.04em}h2{font:normal 30px Georgia}.lead{font-size:23px}figure{margin:28px 0}img{width:100%}figcaption,small{font-size:15px;color:#655246}li{margin-block:9px}</style></head>
+<body><header><a href="../index.html">Aiden Dillon</a><a href="index.html">Research index</a></header><main><h1>Desktop App</h1>
+ <a href="fracstack.html">← FracStack</a>
+ <p class="lead">How much does a measurement change when I change the way I process an image?</p><p>I built a private desktop app around FracStack to compare those choices across a batch. I can sweep through thresholds, switch edge detection on and off, and export the results to CSV. For D₁ and D₂, I can count each foreground pixel equally or weight it by its intensity.</p>
+ <p><a href="../index.html#fracstack-app">Open in the interactive tree ↗</a></p>
+ <figure><img loading="lazy" src="../artifacts/fracstack-correlation.png" alt="The desktop app shows the sample tree next to a log–log plot of the correlation sum and its fitted line."><figcaption>In the app, I can drag the endpoints of the fit and apply the same range to a batch. For this tree, fitting box widths from 8 to 128 pixels gives D₂ ≈ 1.65.</figcaption></figure><figure><img loading="lazy" src="../artifacts/fracstack-lacunarity.png" alt="Lacunarity falls from 3.55 to 1.02 as the sliding window grows from 1 to 423 pixels."><figcaption>I can save a lacunarity curve for each image in the same run. Small windows over this tree can be entirely empty or full. At 423 pixels, almost every window covers a similar amount of the tree.</figcaption></figure>
+ 
+ 
+ 
+ </main></body></html>

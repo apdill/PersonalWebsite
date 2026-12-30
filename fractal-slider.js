@@ -112,5 +112,14 @@ function mountFractalSlider(group) {
     const enlarge=button.getAttribute('aria-pressed')!=='true';
     for(const other of group.querySelectorAll('button')) other.setAttribute('aria-pressed',String(enlarge && other===button));
   }));
+  const another=document.createElement('button');
+  another.className='subaction';
+  another.textContent='Generate another set ↻';
+  another.onclick=()=>{
+    for(let i=0;i<noise.length;i++)noise[i]=Math.sqrt(-2*Math.log(random()))*Math.cos(2*Math.PI*random());
+    for(let i=0;i<angles.length;i++)angles[i]=.26+random()*.77;
+    draw();
+  };
+  group.append(another);
   draw();
 }

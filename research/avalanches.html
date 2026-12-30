@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuronal avalanches · Aiden Dillon</title><meta name="description" content="When does a sequence of spikes become one avalanche?">
+<link rel="canonical" href="https://apdill.com/research/avalanches.html"><link rel="icon" href="../fork.svg">
+<meta property="og:title" content="Neuronal avalanches · Aiden Dillon"><meta property="og:description" content="When does a sequence of spikes become one avalanche?">
+<meta property="og:type" content="article"><meta property="og:url" content="https://apdill.com/research/avalanches.html">
+<meta property="og:image" content="https://apdill.com/artifacts/research-tree.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>body{font:18px/1.6 system-ui;margin:0 auto;max-width:680px;background:#ffeadb;color:#211c19;padding:6vw 6vw 10vw}a{color:#933616;text-underline-offset:4px}header{display:flex;justify-content:space-between;font-size:16px;padding-bottom:1em;border-bottom:1px solid #b18c76}h1{font:normal clamp(38px,6vw,62px)/1.05 Georgia;letter-spacing:-.04em}h2{font:normal 30px Georgia}.lead{font-size:23px}figure{margin:28px 0}img{width:100%}figcaption,small{font-size:15px;color:#655246}li{margin-block:9px}</style></head>
+<body><header><a href="../index.html">Aiden Dillon</a><a href="index.html">Research index</a></header><main><h1>Neuronal avalanches</h1>
+ <a href="area-plasticity.html">← Neuronal Network Criticality</a>
+ <p class="lead">When does a sequence of spikes become one avalanche?</p><p>I group consecutive steps above the median population activity into a burst. Its size is the number of spikes above that threshold, summed over the burst.</p>
+ <p><a href="../index.html#avalanches">Open in the interactive tree ↗</a></p>
+ <figure><img loading="lazy" src="../artifacts/growing-avalanches.png" alt="Log–log distributions of avalanche sizes for 25, 50, 100 and 200 neurons. Larger networks extend farther to the right."><figcaption>In an earlier version of the model, I ran two simulations per network size with the same total external input. I counted spikes above the median activity during each uninterrupted burst. The largest avalanche grew from 1,414 excess spikes at 25 neurons to 10,856 at 200.</figcaption></figure>
+ 
+ <h2>Method</h2><p>For population spike count A(t), the threshold θ is the floor of the median after discarding the first 20% of each run. Size S = Σ (A(t) − θ) over consecutive steps above θ. Bursts that touch either observation boundary are excluded.</p>
+ 
+ </main></body></html>

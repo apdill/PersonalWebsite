@@ -53,17 +53,24 @@ window.Halftone = (() => {
     }
     return groups;
   }
-  function render(svg,width,height) {
+  function render(svg,width,height,verticalScale=1) {
     svg.querySelector('.halftone-art')?.remove();
+    svg.parentElement.querySelector('.canopy-layer')?.remove();
     const mask=document.createElement('canvas');mask.width=width;mask.height=height;
     const ink=mask.getContext('2d',{willReadFrequently:true});
     const detail=document.createElement('canvas');detail.width=width;detail.height=height;
     const fine=detail.getContext('2d');
+    // Shape the tree before sampling so the printed dots remain round.
+    ink.scale(1,verticalScale);
+    fine.scale(1,verticalScale);
     // Split the trunk at actual takeoffs. This lets every upstream dot share
     // a highlight while dots beyond the selected fork can dim independently.
     const forks=[...svg.querySelectorAll('.branch[data-parent="tree-trunk"]:not(.root-path)')]
       .map(limb=>Number(limb.dataset.attachment)).sort((a,b)=>a-b);
     const ownership=new Map(), cellSize=48;
+    // Movement follows the wood even where two routes share highlight dots.
+    // Bundle tiny twigs with their first shoot rather than moving every fork.
+    const limbs=new Map(),shoots=new Map();
     for(const shape of svg.querySelectorAll('.tapered,.trunk-solid,.twig,.tip-path')){
       const d=shape.getAttribute('d'),path=new Path2D(d);
       if(shape.classList.contains('twig-shape')){
@@ -78,9 +85,9 @@ window.Halftone = (() => {
         // Continue the parent's terminal width rather than restarting every
         // outcome branch as a thicker, darker constant-width stroke.
         const parent=svg.querySelector(`#${shape.dataset.parent}`);
-        const startWidth=Math.min(7,Number(parent?.dataset.endWidth||1.4)*3);
+        const startWidth=Math.min(7,Number(parent?.dataset.endWidth||1.4)*(width<1000?4.25:3.45));
         // Carry the paper stem's thickness into its three fine branches.
-        const taper=shape.id==='tip-published-paper' ? .97 : parent?.id==='tip-published-paper' ? .72 : .45;
+        const taper=shape.id==='tip-published-paper' ? .97 : parent?.id==='tip-published-paper' ? .72 : .56;
         const endWidth=startWidth*taper;
         shape.dataset.endWidth=endWidth/3;
         const length=shape.getTotalLength(),steps=Math.max(2,Math.ceil(length/2));
@@ -111,15 +118,24 @@ window.Halftone = (() => {
       const length=guide.getTotalLength(), samples=Math.max(1,Math.ceil(length/4));
       const startWidth=Number(shape.dataset.startWidth)*3.5 || 4;
       const endWidth=Number(shape.dataset.endWidth)*3 || 2;
+      const parent=shape.dataset.parent;
+      const limb=shoots.get(parent)||shape.id;
+      if(shape.classList.contains('twig'))shoots.set(shape.id,limb);
+      if(parent && limb===shape.id && !shape.matches('.root-path,.root-twig')){
+        const start=guide.getPointAtLength(0),end=guide.getPointAtLength(length);
+        limbs.set(limb,{parent,x:start.x,y:start.y*verticalScale,
+          endX:end.x,endY:end.y*verticalScale,thickness:startWidth});
+      }
       for(let i=0;i<=samples;i++){
-        const t=i/samples, {x,y}=guide.getPointAtLength(length*t);
+        const t=i/samples, point=guide.getPointAtLength(length*t);
+        const x=point.x, y=point.y*verticalScale;
         let segment=shape.id;
         if(segment==='tree-trunk')segment='trunk:'+(forks.find(fork=>fork>=t) ?? 1);
         else if(shape.matches('.root-path,.root-twig'))segment='roots';
         else if(shape.matches('.twig'))segment='off-route';
         const key=Math.floor(x/cellSize)+','+Math.floor(y/cellSize);
         if(!ownership.has(key))ownership.set(key,[]);
-        ownership.get(key).push({x,y,segment,radius:(endWidth+(startWidth-endWidth)*(1-t)**.95)/2});
+        ownership.get(key).push({x,y,segment,limb,radius:(endWidth+(startWidth-endWidth)*(1-t)**.95)/2});
       }
       guide.remove();
     }
@@ -137,24 +153,33 @@ window.Halftone = (() => {
     tone.clearRect(0,0,width,height);
     tone.globalAlpha=1;tone.filter='blur(23px)';tone.drawImage(mask,0,0);
     const haloPixels=tone.getImageData(0,0,width,height).data;
-    function segmentsAt(x,y){
+    function ownershipAt(x,y){
       const column=Math.floor(x/cellSize),row=Math.floor(y/cellSize);
-      let owner='off-route',nearest=Infinity;
+      let owner='off-route',nearest=Infinity,limb='tree-trunk';
       const shared=new Set();
       for(let j=row-2;j<=row+2;j++)for(let i=column-2;i<=column+2;i++){
         const samples=ownership.get(i+','+j);
         if(!samples)continue;
         for(const sample of samples){
           const distance=Math.hypot(sample.x-x,sample.y-y)-sample.radius;
-          if(distance<nearest){nearest=distance;owner=sample.segment;}
+          if(distance<nearest){nearest=distance;owner=sample.segment;limb=sample.limb;}
           // Dots in a fork belong to each limb whose ink passes through
           // them. Include the first row of edge dots on narrow tip paths.
           if(distance<=5 && sample.segment!=='off-route')shared.add(sample.segment);
         }
       }
-      if(!shared.size)return owner;
+      if(!shared.size)return {owner,limb};
       if(owner!=='off-route')shared.add(owner);
-      return [...shared].sort().join(' ');
+      return {owner:[...shared].sort().join(' '),limb};
+    }
+    // Group neighboring dots by distance from the base so ink can travel
+    // along the selected route without animating every dot individually.
+    const base=width<1000?1540:765*verticalScale;
+    function segmentsAt(x,y){
+      const {owner,limb}=ownershipAt(x,y);
+      if(y>=base || owner.includes('roots'))return owner+'|0|roots';
+      const wave=owner==='off-route'?1:1+Math.floor(Math.hypot(x-width*.5,y-base)/(width<1000?69:39));
+      return owner+'|'+wave+'|'+limb;
     }
     const smoothstep=(low,high,value)=>{
       const t=Math.max(0,Math.min(1,(value-low)/(high-low)));
@@ -236,32 +261,41 @@ window.Halftone = (() => {
     for(const [id,dots] of grain){
       const path=document.createElementNS(NS,'path');
       path.setAttribute('d',dots.join(''));path.setAttribute('class','halftone-ink stipple-shading');
-      path.dataset.segment=id;
+      [path.dataset.segment,path.dataset.wave,path.dataset.limb]=id.split('|');
       art.append(path);
     }
     let middleCount=0;
     for(const [id,dots] of middle){
       const path=document.createElementNS(NS,'path');
       path.setAttribute('d',dots.join(''));path.setAttribute('class','halftone-ink transition-shading');
-      path.dataset.segment=id;
+      [path.dataset.segment,path.dataset.wave,path.dataset.limb]=id.split('|');
       art.append(path);middleCount+=dots.length;
     }
     for(const [id,dots] of groups){
       const path=document.createElementNS(NS,'path');
       path.setAttribute('d',dots.join(''));path.setAttribute('class','halftone-ink');
-      path.dataset.segment=id;
+      [path.dataset.segment,path.dataset.wave,path.dataset.limb]=id.split('|');
       art.append(path);count+=dots.length;
     }
     art.dataset.dots=count;art.dataset.shadingDots=grainCount;art.dataset.transitionDots=middleCount;art.dataset.spacing=width<1000?10:9;svg.append(art);
+    // Separate the moving ink from the roots, ground and annotation lines.
+    // The browser can composite the canopy without redrawing individual dots.
+    const canopy=document.createElementNS(NS,'svg');
+    canopy.setAttribute('class','canopy-layer');
+    canopy.setAttribute('aria-hidden','true');
+    canopy.setAttribute('viewBox',svg.getAttribute('viewBox'));
+    function group(id){
+      const limb=limbs.get(id);
+      if(!limb)return canopy;
+      if(!limb.group){
+        limb.group=document.createElementNS(NS,'g');
+        group(limb.parent).append(limb.group);
+      }
+      return limb.group;
+    }
+    for(const path of [...art.children])if(path.dataset.wave!=='0')group(path.dataset.limb).append(path);
+    svg.after(canopy);
+    return {canopy,base,limbs};
   }
-  function swatch(width,height,spacing=5) {
-    const groups=screen(width,height,spacing,(x,y)=>{
-      const wave=Math.sin(x*.036+Math.sin(y*.038)*1.9);
-      const other=Math.cos(x*.016-y*.047);
-      const edge=Math.min(1,y/15,(height-y)/15);
-      return {density:Math.max(0,(wave*.48+other*.28+.36))*edge};
-    });
-    return `<svg class="halftone-swatch" viewBox="0 0 ${width} ${height}" aria-hidden="true"><path d="${[...groups.values()].flat().join('')}"/></svg>`;
-  }
-  return {render,swatch};
+  return {render};
 })();
